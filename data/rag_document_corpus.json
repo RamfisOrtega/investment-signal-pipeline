@@ -1,0 +1,210 @@
+{
+  "_schema": {
+    "description": "Document corpus for RAG-style retrieval simulation. Each document represents a financial research note, news article, or earnings excerpt. Designed for embedding + retrieval exercises.",
+    "fields": {
+      "doc_id": "Unique document identifier",
+      "source_type": "earnings_call | analyst_note | news_article | risk_filing",
+      "ticker": "Primary equity referenced. null if macro/multi-ticker.",
+      "published_at": "ISO-8601 UTC publication timestamp",
+      "title": "Document headline or section title",
+      "body": "Document text body (excerpt, 3-8 sentences)",
+      "tags": "List of thematic tags",
+      "word_count": "Approximate word count of body",
+      "relevance_signals": "Dict of float scores [0-1] measuring relevance to named query types"
+    }
+  },
+  "documents": [
+    {
+      "doc_id": "doc_001",
+      "source_type": "earnings_call",
+      "ticker": "NVDA",
+      "published_at": "2024-02-21T22:00:00Z",
+      "title": "NVIDIA Q4 FY2024 Earnings Call — CEO Opening Remarks",
+      "body": "Accelerated computing and generative AI have hit the tipping point. Demand is surging worldwide across companies, industries, and nations. Our Data Center revenue reached $18.4 billion for the quarter, up 409% year-on-year. The NVIDIA Blackwell architecture is in full production and we expect significant revenue contribution in fiscal Q2. Customers are racing to deploy infrastructure before competitors; we see no demand destruction at current price points. Gross margins expanded to 76.7%, reflecting strong pricing power and operating leverage across our supply chain.",
+      "tags": ["earnings", "revenue_beat", "data_center", "AI_infrastructure", "guidance_raise"],
+      "word_count": 94,
+      "relevance_signals": {
+        "bullish_catalyst": 0.95,
+        "revenue_momentum": 0.98,
+        "AI_capex_theme": 0.92,
+        "risk_flag": 0.05
+      }
+    },
+    {
+      "doc_id": "doc_002",
+      "source_type": "analyst_note",
+      "ticker": "NVDA",
+      "published_at": "2024-02-22T08:30:00Z",
+      "title": "Upgrade to Strong Buy — Price Target $1,000",
+      "body": "We are raising our NVDA price target to $1,000 from $740 following blowout Q4 results and transformational Blackwell commentary. Our revised model assumes Data Center revenue of $21B in Q1 FY25, implying continued hypergrowth. The competitive moat in GPU compute, CUDA ecosystem lock-in, and NVLink interconnect position NVIDIA as the arms dealer of the AI economy. Key risks include customer concentration (hyperscaler spending), potential export restriction tightening, and the multi-quarter inventory digestion that typically follows hyper-growth cycles. We view dips as buying opportunities given the secular AI capex supercycle remains intact.",
+      "tags": ["upgrade", "price_target_raise", "AI_infrastructure", "risk_export_controls", "institutional_note"],
+      "word_count": 107,
+      "relevance_signals": {
+        "bullish_catalyst": 0.88,
+        "revenue_momentum": 0.85,
+        "AI_capex_theme": 0.96,
+        "risk_flag": 0.32
+      }
+    },
+    {
+      "doc_id": "doc_003",
+      "source_type": "news_article",
+      "ticker": "NVDA",
+      "published_at": "2024-03-15T07:14:00Z",
+      "title": "US Widens Chip Export Restrictions to Additional Countries",
+      "body": "The Biden administration announced Friday an expansion of semiconductor export restrictions covering advanced AI chips, including NVIDIA's H100 and A100 series, to a broader list of countries in the Middle East and Southeast Asia. The rules take effect in 30 days and require new licensing agreements for covered shipments. NVIDIA did not immediately comment. Analysts at two major banks flagged the announcement as a near-term headwind but noted that affected regions represent less than 8% of current Data Center backlog. The move is seen as part of a broader effort to prevent adversary nations from acquiring frontier AI compute capacity.",
+      "tags": ["export_controls", "regulatory_risk", "geopolitics", "headwind", "H100"],
+      "word_count": 110,
+      "relevance_signals": {
+        "bullish_catalyst": 0.04,
+        "revenue_momentum": 0.22,
+        "AI_capex_theme": 0.55,
+        "risk_flag": 0.91
+      }
+    },
+    {
+      "doc_id": "doc_004",
+      "source_type": "risk_filing",
+      "ticker": "NVDA",
+      "published_at": "2024-02-21T21:00:00Z",
+      "title": "10-K Risk Factor — Concentration of Customers",
+      "body": "A small number of customers account for a substantial portion of our revenue. In fiscal 2024, three customers each individually accounted for 10% or more of total revenue. The loss of any of these customers, or a significant reduction in purchases, could materially harm our business and operating results. We do not have long-term purchase commitments from these customers, and they may shift spending to internal silicon, competing vendors, or reduce capital expenditures based on macroeconomic conditions. Hyperscaler customers have publicly disclosed plans to develop proprietary AI accelerators which could reduce their dependence on third-party GPU solutions over a multi-year horizon.",
+      "tags": ["concentration_risk", "customer_risk", "hyperscaler", "in-house_silicon", "10K"],
+      "word_count": 113,
+      "relevance_signals": {
+        "bullish_catalyst": 0.02,
+        "revenue_momentum": 0.18,
+        "AI_capex_theme": 0.40,
+        "risk_flag": 0.94
+      }
+    },
+    {
+      "doc_id": "doc_005",
+      "source_type": "news_article",
+      "ticker": "RIVN",
+      "published_at": "2024-03-15T06:45:00Z",
+      "title": "Rivian and Volkswagen Announce $5B Joint Venture for EV Software Platform",
+      "body": "Rivian Automotive and Volkswagen Group announced a landmark joint venture valued at up to $5 billion, focused on co-developing a shared electrical architecture and software-defined vehicle platform. Under the agreement, Volkswagen will make an initial investment of $1 billion with options to deploy an additional $4 billion through 2026. The platform is expected to underpin future vehicle lines from both companies. Rivian shares surged more than 40% in pre-market trading on the announcement. The deal provides Rivian with a critical cash lifeline as the company works to reach positive gross margin and scale its Illinois manufacturing plant toward 200,000 units annually. Analysts said the partnership validates Rivian's software capabilities and reduces near-term liquidity risk.",
+      "tags": ["partnership", "JV", "EV", "software_defined_vehicle", "bullish_catalyst", "liquidity"],
+      "word_count": 121,
+      "relevance_signals": {
+        "bullish_catalyst": 0.97,
+        "revenue_momentum": 0.72,
+        "AI_capex_theme": 0.08,
+        "risk_flag": 0.10
+      }
+    },
+    {
+      "doc_id": "doc_006",
+      "source_type": "analyst_note",
+      "ticker": "RIVN",
+      "published_at": "2024-03-15T09:00:00Z",
+      "title": "RIVN: Upgrading to Buy on VW Deal — Short Squeeze Dynamics Emerging",
+      "body": "The Volkswagen joint venture is a transformational event for Rivian, addressing the three bear-case pillars simultaneously: cash runway, unit economics credibility, and technology validation. With 18%+ short interest, a forced short cover is likely to amplify near-term upside. We model the VW upfront cash as extending Rivian's runway through 2026 without further dilutive raises. However, execution risk remains elevated: gross margin remains negative, the R2 platform launch is critical for volume scaling, and VW integration complexity should not be underestimated. We set a new 12-month price target of $22, up from $12, with a Buy rating.",
+      "tags": ["upgrade", "short_squeeze", "EV", "execution_risk", "price_target_raise"],
+      "word_count": 115,
+      "relevance_signals": {
+        "bullish_catalyst": 0.90,
+        "revenue_momentum": 0.65,
+        "AI_capex_theme": 0.04,
+        "risk_flag": 0.38
+      }
+    },
+    {
+      "doc_id": "doc_007",
+      "source_type": "earnings_call",
+      "ticker": "JPM",
+      "published_at": "2024-01-12T13:00:00Z",
+      "title": "JPMorgan Q4 2023 Earnings — CFO Financial Summary",
+      "body": "Net income for Q4 was $9.3 billion, or $3.04 per share, up 15% year-over-year. Net interest income came in at $24.2 billion for the full year, a record, supported by elevated interest rates and strong loan growth. Credit card spend volumes grew 7% and net charge-off rates normalized as expected toward historical averages. We are guiding Q1 net interest income of approximately $90 billion for the full year, slightly below consensus as we anticipate modest NIM compression if the Fed begins rate cuts in mid-2024. Capital remains robust with CET1 at 15.0%, well above regulatory minimums, positioning us for continued buybacks.",
+      "tags": ["earnings", "net_interest_income", "credit_quality", "NIM_compression", "buybacks"],
+      "word_count": 118,
+      "relevance_signals": {
+        "bullish_catalyst": 0.60,
+        "revenue_momentum": 0.72,
+        "AI_capex_theme": 0.02,
+        "risk_flag": 0.28
+      }
+    },
+    {
+      "doc_id": "doc_008",
+      "source_type": "news_article",
+      "ticker": null,
+      "published_at": "2024-03-15T08:00:00Z",
+      "title": "Fed Minutes Signal Patience on Rate Cuts — Markets Reprice June Timeline",
+      "body": "Minutes from the January FOMC meeting released Wednesday showed policymakers remain cautious about cutting rates prematurely, with most officials wanting to see more progress on inflation before easing. Futures markets shifted probabilities for a June cut from 72% to 54% following the release. The repricing pressured rate-sensitive sectors including Financials, Real Estate, and Utilities. Consumer discretionary stocks linked to big-ticket purchases also weakened on the read-through for consumer credit costs. Technology stocks outperformed as the AI capital expenditure narrative continued to dominate flows independent of rate direction.",
+      "tags": ["macro", "Fed", "rate_cuts", "NIM", "sector_rotation", "inflation"],
+      "word_count": 107,
+      "relevance_signals": {
+        "bullish_catalyst": 0.22,
+        "revenue_momentum": 0.30,
+        "AI_capex_theme": 0.45,
+        "risk_flag": 0.60
+      }
+    },
+    {
+      "doc_id": "doc_009",
+      "source_type": "analyst_note",
+      "ticker": "XOM",
+      "published_at": "2024-03-14T07:30:00Z",
+      "title": "ExxonMobil: Neutral — Pioneer Integration On Track, Valuation Fair",
+      "body": "We maintain our Neutral rating on XOM following an investor day update focused on the Pioneer Natural Resources integration. Management reiterated synergy targets of $2B+ annually by 2025, with $500M already captured. Permian production guidance of 2.3 million BOE/day by 2027 remains intact. WTI at $80 supports strong free cash flow generation; our base case of $72 WTI in 2025 implies FCF yield of approximately 7%, supporting continued dividends and buybacks. Key risks include commodity price volatility, carbon transition capex escalation, and integration execution. The stock screens fairly valued at 12x forward earnings versus the peer group median of 11.5x.",
+      "tags": ["integration", "M&A", "Permian", "FCF", "energy", "neutral_rating"],
+      "word_count": 120,
+      "relevance_signals": {
+        "bullish_catalyst": 0.30,
+        "revenue_momentum": 0.45,
+        "AI_capex_theme": 0.01,
+        "risk_flag": 0.35
+      }
+    },
+    {
+      "doc_id": "doc_010",
+      "source_type": "news_article",
+      "ticker": "AAPL",
+      "published_at": "2024-03-15T07:50:00Z",
+      "title": "EU Antitrust Regulators Fine Apple €1.8B Over App Store Restrictions",
+      "body": "European antitrust authorities levied a €1.8 billion fine against Apple on Friday, finding the company abused its dominant market position by restricting music streaming app developers from informing users of cheaper subscription options outside the App Store. The decision marks the first antitrust penalty under the EU's Digital Markets Act enforcement framework. Apple said it would appeal. While the headline fine is modest relative to Apple's cash position, analysts flagged the precedent-setting nature of the ruling as a long-term risk to App Store economics in Europe. Some estimates suggest full compliance could reduce App Store gross margins in the EU by 300-500 basis points if rival payment systems are permitted at scale.",
+      "tags": ["regulatory_risk", "EU", "App_Store", "DMA", "antitrust", "margin_headwind"],
+      "word_count": 125,
+      "relevance_signals": {
+        "bullish_catalyst": 0.03,
+        "revenue_momentum": 0.20,
+        "AI_capex_theme": 0.05,
+        "risk_flag": 0.85
+      }
+    },
+    {
+      "doc_id": "doc_011",
+      "source_type": "analyst_note",
+      "ticker": "AAPL",
+      "published_at": "2024-03-13T08:00:00Z",
+      "title": "Apple Intelligence Could Re-accelerate iPhone Upgrade Cycle — Overweight",
+      "body": "We believe the upcoming WWDC announcement of on-device generative AI features, internally called Apple Intelligence, represents a potentially significant iPhone upgrade cycle catalyst. Our channel checks suggest users are holding devices 3.2 years on average, the longest since iPhone introduction. A compelling AI feature set could compress that replacement cycle toward 2.7 years, implying 15-20M incremental iPhone units over the next 12 months. Services remain the key earnings driver; we model 18% Services revenue growth in FY2025 driven by advertising, AppleCare, and payment volumes. We maintain Overweight with a $220 price target.",
+      "tags": ["upgrade_cycle", "generative_AI", "iPhone", "services_growth", "product_catalyst"],
+      "word_count": 118,
+      "relevance_signals": {
+        "bullish_catalyst": 0.84,
+        "revenue_momentum": 0.79,
+        "AI_capex_theme": 0.65,
+        "risk_flag": 0.12
+      }
+    },
+    {
+      "doc_id": "doc_012",
+      "source_type": "risk_filing",
+      "ticker": null,
+      "published_at": "2024-03-01T00:00:00Z",
+      "title": "Systemic Risk Monitor — Q1 2024: AI Concentration and Crowded Positioning",
+      "body": "The concentration of institutional capital in a small cluster of AI-exposed large-cap technology names poses a systemic risk not seen since the dot-com era in terms of sector weighting. The Magnificent Seven stocks now represent approximately 30% of S&P 500 market cap, and AI-themed ETF inflows have exceeded $40B year-to-date. Momentum factor crowding creates fragility: a simultaneous de-risking event could amplify drawdowns beyond fundamental justification. Additionally, AI model training costs and inference infrastructure spending have not yet been reflected in enterprise software revenue at scale, raising questions about the ROI timeline for current AI capex levels. Risk managers should monitor bid-ask spread widening in these names as an early liquidity stress signal.",
+      "tags": ["systemic_risk", "concentration", "momentum", "AI_bubble", "liquidity_risk", "macro"],
+      "word_count": 130,
+      "relevance_signals": {
+        "bullish_catalyst": 0.05,
+        "revenue_momentum": 0.15,
+        "AI_capex_theme": 0.70,
+        "risk_flag": 0.93
+      }
+    }
+  ]
+}

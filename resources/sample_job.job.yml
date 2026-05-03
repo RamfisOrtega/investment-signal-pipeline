@@ -1,0 +1,29 @@
+resources:
+  jobs:
+    signal_pipeline:
+      name: signal_pipeline
+
+      tasks:
+        - task_key: ingest
+          notebook_task:
+            notebook_path: ../src/01_ingest.py
+          environment_key: default
+
+        - task_key: clean_score
+          depends_on:
+            - task_key: ingest
+          notebook_task:
+            notebook_path: ../src/02_clean_score.py
+          environment_key: default
+
+        - task_key: rag_output
+          depends_on:
+            - task_key: clean_score
+          notebook_task:
+            notebook_path: ../src/03_rag_output.py
+          environment_key: default
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
